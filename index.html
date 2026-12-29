@@ -11,11 +11,11 @@ header,section,footer{display:flex;align-items:center;justify-content:space-betw
 header,footer{padding:21px 0;font-size:15px}header b{letter-spacing:-.03em}
 h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(38px,5vw,64px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:23px}
 small{display:block;color:#076959;font: bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
-article{flex:1;min-width:0}figure{margin:0;width:54%}img,video,svg{display:block;width:100%;border-radius:14px}video{aspect-ratio:8/5;background:#162734}figcaption{font-size:14px;color:#496169;margin-top:10px}
+article{flex:1;min-width:0}figure{margin:0;width:54%}img,video,svg{display:block;width:100%;border-radius:0}video{aspect-ratio:8/5;background:#162734}figcaption{font-size:14px;color:#496169;margin-top:10px}
 summary{cursor:pointer;color:#006958;font-weight:600}details img{margin-top:12px}
 dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 @media(max-width:850px){section{display:block;padding:28px 0}figure{width:100%;margin-top:22px}header{flex-wrap:wrap}body{font-size:16px}}
-.compare{position:relative;overflow:hidden;border-radius:14px;--split:38%}
+.compare{position:relative;overflow:hidden;border-radius:0;--split:38%}
 .compare img{aspect-ratio:4/3;object-fit:cover;border-radius:0}
 .compare img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
@@ -28,13 +28,13 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <header><b>Agaton Pourshahidi</b><a href="https://github.com/agatonpour">GitHub ↗</a></header>
 <main>
 <section id="manhattan"><article><small>Stanford · CS238 / Reinforcement learning</small>
-<h1>Coordinating a Manhattan taxi fleet</h1>
-<p>We developed control policies that decide where to send idle taxis across Manhattan. In simulation, a central controller coordinated 18 taxis as demand shifted throughout the morning.</p>
+<h1>Rebalancing Manhattan taxis with reinforcement learning</h1>
+<p>We used Q-learning to train a central controller to rebalance a simulated fleet of 18 taxis. It learned when to reposition idle vehicles and where to send them as demand shifted across Manhattan.</p>
 <p>Across five mornings held out of training, our Q-learning policy earned <strong>14.6% more fleet reward</strong> than leaving idle taxis in place, after fuel and empty-mile costs.</p>
-<p>That points to an advantage of centralized control for autonomous fleets. A dispatcher can move one vehicle toward expected demand while keeping others available nearby.</p>
+<p>For autonomous fleets, centralized control lets a dispatcher move taxis toward expected demand while keeping other neighborhoods covered.</p>
 <details><summary>Compare rewards across three policies</summary><a href="primary_fleet_reward.png"><img src="primary_fleet_reward.png" alt="Average reward per morning in dollars. Q-learning 1053.51, forecast model 1039.19, stay put 918.91."></a></details></article>
 <figure><video controls playsinline preload="none" poster="morning.jpg" aria-label="Manhattan taxi simulation, Q-learning on the left and no rebalancing on the right" src="manhattan_morning.mp4"></video>
-<figcaption><a href="manhattan_morning.mp4">RL4Manhattan · 24 seconds</a> &nbsp; Watch the idle taxis move toward future demand on the left. On the right, they wait for a request.</figcaption></figure></section>
+<figcaption><a href="manhattan_morning.mp4">RL4Manhattan</a> &nbsp; Watch the idle taxis move toward future demand on the left. On the right, they wait for a request.</figcaption></figure></section>
 <section id="hema"><article><small>HEMA Studio · Software &amp; AI engineering</small>
 <h2>Restyle any room from one photo</h2>
 <p>At <strong>HEMA Studio</strong>, I build computer vision tools and APIs for a 3D editor used by leading Swedish real estate agencies.</p>
@@ -62,7 +62,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <section><article><small>Stanford · CS224W / Graph learning</small>
 <h2>Keeping the lights on</h2>
 <p>How much electricity demand goes unmet after an outage? We compared eight graph neural networks on three power grids, then tested them on a fourth.</p>
-<p>On the unseen grid, even the best network lost to a baseline that always predicted zero unmet demand.</p>
+<p>We built a hybrid network combining PNA and GPS. It achieved the lowest mean squared error of all eight models on the UK grid. On IEEE24, our GPS model reduced mean squared error by <strong>7.5%</strong> compared with TransformerConv across five matched splits.</p>
 <a href="https://github.com/berkbtasdemir/keeping-the-lights-on/blob/main/results/all_results.md">Explore the results ↗</a></article>
 <figure><a href="within_grid_mse.png"><img src="within_grid_mse.png" alt="Changes in mean squared error relative to TransformerConv on IEEE24, IEEE39 and UK grids."></a><figcaption>Within each grid, dots to the right of zero indicate lower error than TransformerConv. Select the plot to enlarge.</figcaption></figure></section>
 
