@@ -4,12 +4,14 @@
 <title>Agaton Pourshahidi · Selected projects</title>
 <meta name="description" content="Robotics and machine learning projects by Agaton Pourshahidi at Stanford and HEMA Studio.">
 <meta property="og:image" content="https://agatonpour.github.io/morning.jpg">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:90%;max-width:1100px;background:#f8f8f5;color:#142c34;font:17px/1.55 system-ui,sans-serif}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}body{margin:auto;width:90%;max-width:1100px;background:#f8f8f5;color:#142c34;font:17px/1.55 "Space Grotesk",system-ui,sans-serif}
 a{color:#006958;text-underline-offset:4px}a:hover{color:#923e1c}
 header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:5%;padding:44px 0;border-bottom:1px solid #cbd4d2}
 header,footer{padding:21px 0;font-size:15px}header b{letter-spacing:-.03em}
-h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(38px,5vw,64px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:23px}
+h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.05;letter-spacing:-.04em;font-weight:650;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:clamp(32px,4.6vw,58px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:23px}
 small{display:block;color:#076959;font: bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
 article{flex:1;min-width:0}figure{margin:0;width:54%}img,video,svg{display:block;width:100%;border-radius:0}video{aspect-ratio:8/5;background:#162734}figcaption{font-size:14px;color:#496169;margin-top:10px}
 summary{cursor:pointer;color:#006958;font-weight:600}details img{margin-top:12px}
@@ -29,8 +31,8 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <main>
 <section id="manhattan"><article><small>Stanford · CS238 / Reinforcement learning</small>
 <h1>Rebalancing Manhattan taxis with reinforcement learning</h1>
-<p>We used Q-learning to train a central controller to rebalance a simulated fleet of 18 taxis. It learned when to reposition idle vehicles and where to send them as demand shifted across Manhattan.</p>
-<p>Across five mornings held out of training, our Q-learning policy earned <strong>14.6% more fleet reward</strong> than leaving idle taxis in place, after fuel and empty-mile costs.</p>
+<p>I used Q-learning to train a central controller to rebalance a simulated fleet of 18 taxis. It learned when to reposition idle vehicles and where to send them as demand shifted across Manhattan.</p>
+<p>Across five mornings held out of training, the Q-learning policy earned <strong>14.6% more fleet reward</strong> than leaving idle taxis in place, after fuel and empty-mile costs.</p>
 <p>For autonomous fleets, centralized control lets a dispatcher move taxis toward expected demand while keeping other neighborhoods covered.</p>
 <details><summary>Compare rewards across three policies</summary><a href="primary_fleet_reward.png"><img src="primary_fleet_reward.png" alt="Average reward per morning in dollars. Q-learning 1053.51, forecast model 1039.19, stay put 918.91."></a></details></article>
 <figure><video controls playsinline preload="none" poster="morning.jpg" aria-label="Manhattan taxi simulation, Q-learning on the left and no rebalancing on the right" src="manhattan_morning.mp4"></video>
@@ -38,8 +40,8 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <section id="hema"><article><small>HEMA Studio · Software &amp; AI engineering</small>
 <h2>Restyle any room from one photo</h2>
 <p>At <strong>HEMA Studio</strong>, I build computer vision tools and APIs for a 3D editor used by leading Swedish real estate agencies.</p>
-<p>Select a sofa in a photograph, swap it for a 3D model and drag it across the room. Our segmentation tools isolate the original furniture. Lighting and shadows help the new piece look like it belongs in the scene.</p>
-<p>Our architects guide how the image models combine materials, proportions and light. That eye for detail brings a distinctive sense of taste and precision to a full-room redesign.</p>
+<p>Select a sofa in a photograph, swap it for a 3D model and drag it across the room. The segmentation tools isolate the original furniture. Lighting and shadows help the new piece look like it belongs in the scene.</p>
+<p>HEMA’s architects guide how the image models combine materials, proportions and light. That eye for detail brings a distinctive sense of taste and precision to a full-room redesign.</p>
 <a href="https://www.hema-studio.com">Explore HEMA Studio ↗</a></article>
 <figure><div class="compare">
 <img src="https://www.hema-studio.com/references/services-slatto.webp" alt="A furnished restaurant with wood paneling and warm pendant lights" referrerpolicy="no-referrer">
@@ -47,11 +49,11 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <span aria-hidden="true"></span><input aria-label="Percentage of original room visible" type="range" min="0" max="100" value="38" oninput="this.parentElement.style.setProperty('--split',this.value+'%')"></div>
 <figcaption>Drag to compare the original space and HEMA’s visualization. Images courtesy of <a href="https://www.hema-studio.com/">HEMA Studio</a>.</figcaption></figure></section>
 <section id="robotics"><article><small>Stanford · CS237A / Robot autonomy</small>
-<h2>Exploring unfamiliar rooms</h2>
-<p>We built a ROS 2 system that lets a TurtleBot navigate rooms it has never entered. As it maps its surroundings, the robot chooses its next destination along the edge of unexplored space.</p>
-<p>Our A* planner routes the robot around obstacles to avoid collisions. A trajectory controller keeps it on course while a camera scans for a stop sign.</p>
+<h2>Autonomous robotics</h2>
+<p>I helped build a ROS 2 system that lets a TurtleBot navigate rooms it has never entered. As it maps its surroundings, the robot chooses its next destination along the edge of unexplored space.</p>
+<p>The A* planner routes the robot around obstacles to avoid collisions. A trajectory controller keeps it on course while a camera scans for a stop sign.</p>
 <details><summary>Inside the seven labs</summary><dl>
-<dt>Lab 1 · Python and Git</dt><dd>Set up our shared repository and compute pairwise distances with NumPy.</dd>
+<dt>Lab 1 · Python and Git</dt><dd>Set up a shared repository and compute pairwise distances with NumPy.</dd>
 <dt>Labs 2–3 · Motion and visualization</dt><dd>Publish velocity commands and visualize straight-line motion in RViz.</dd>
 <dt>Lab 4 · Heading control</dt><dd>Turn toward a target angle using feedback from the robot’s pose.</dd>
 <dt>Lab 5 · Navigation</dt><dd>Plan a path and track a trajectory to a goal.</dd>
@@ -61,8 +63,8 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <figure><video controls playsinline preload="none" poster="robot.jpg" aria-label="TurtleBot turning through a doorway" src="robot.mp4"></video><figcaption><a href="robot.mp4">Autonomous exploration · 13 seconds</a> &nbsp; Watch the TurtleBot steer clear of the glass wall and navigate through the doorway into an unexplored room.</figcaption></figure></section>
 <section><article><small>Stanford · CS224W / Graph learning</small>
 <h2>Keeping the lights on</h2>
-<p>How much electricity demand goes unmet after an outage? We compared eight graph neural networks on three power grids, then tested them on a fourth.</p>
-<p>We built a hybrid network combining PNA and GPS. It achieved the lowest mean squared error of all eight models on the UK grid. On IEEE24, our GPS model reduced mean squared error by <strong>7.5%</strong> compared with TransformerConv across five matched splits.</p>
+<p>How much electricity demand goes unmet after an outage? I compared eight graph neural networks on three power grids, then tested them on a fourth.</p>
+<p>I helped develop a hybrid network combining PNA and GPS. It achieved the lowest mean squared error of all eight models on the UK grid. On IEEE24, the GPS model reduced mean squared error by <strong>7.5%</strong> compared with TransformerConv across five matched splits.</p>
 <a href="https://github.com/berkbtasdemir/keeping-the-lights-on/blob/main/results/all_results.md">Explore the results ↗</a></article>
 <figure><a href="within_grid_mse.png"><img src="within_grid_mse.png" alt="Changes in mean squared error relative to TransformerConv on IEEE24, IEEE39 and UK grids."></a><figcaption>Within each grid, dots to the right of zero indicate lower error than TransformerConv. Select the plot to enlarge.</figcaption></figure></section>
 
