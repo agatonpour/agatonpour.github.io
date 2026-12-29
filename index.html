@@ -27,28 +27,29 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <body>
 <header><b>Agaton Pourshahidi</b><a href="https://github.com/agatonpour">GitHub ↗</a></header>
 <main>
+<section id="manhattan"><article><small>Stanford · CS238 / Reinforcement learning</small>
+<h1>Coordinating a Manhattan taxi fleet</h1>
+<p>We developed control policies that decide where to send idle taxis across Manhattan. In simulation, a central controller coordinated 18 taxis as demand shifted throughout the morning.</p>
+<p>Across five mornings held out of training, our Q-learning policy earned <strong>14.6% more fleet reward</strong> than leaving idle taxis in place, after fuel and empty-mile costs.</p>
+<p>That points to an advantage of centralized control for autonomous fleets. A dispatcher can move one vehicle toward expected demand while keeping others available nearby.</p>
+<details><summary>Compare rewards across three policies</summary><a href="primary_fleet_reward.png"><img src="primary_fleet_reward.png" alt="Average reward per morning in dollars. Q-learning 1053.51, forecast model 1039.19, stay put 918.91."></a></details></article>
+<figure><video controls playsinline preload="none" poster="morning.jpg" aria-label="Manhattan taxi simulation, Q-learning on the left and no rebalancing on the right" src="manhattan_morning.mp4"></video>
+<figcaption><a href="manhattan_morning.mp4">RL4Manhattan · 24 seconds</a> &nbsp; Watch the idle taxis move toward future demand on the left. On the right, they wait for a request.</figcaption></figure></section>
 <section id="hema"><article><small>HEMA Studio · Software &amp; AI engineering</small>
-<h1>Redesign a room from one photo</h1>
+<h2>Restyle any room from one photo</h2>
 <p>At <strong>HEMA Studio</strong>, I build computer vision tools and APIs for a 3D editor used by leading Swedish real estate agencies.</p>
 <p>Select a sofa in a photograph, swap it for a 3D model and drag it across the room. Our segmentation tools isolate the original furniture. Lighting and shadows help the new piece look like it belongs in the scene.</p>
-<p>Agents can try a different layout or restyle the entire room before a single piece of furniture moves.</p>
-<a href="https://www.hema-studio.com/studio">Explore HEMA Studio ↗</a></article>
+<p>Our architects guide how the image models combine materials, proportions and light. That eye for detail brings a distinctive sense of taste and precision to a full-room redesign.</p>
+<a href="https://www.hema-studio.com">Explore HEMA Studio ↗</a></article>
 <figure><div class="compare">
 <img src="https://www.hema-studio.com/references/services-slatto.webp" alt="A furnished restaurant with wood paneling and warm pendant lights" referrerpolicy="no-referrer">
 <img src="https://www.hema-studio.com/references/services-slatto-before.webp" alt="The same space before furnishing, with exposed concrete columns" referrerpolicy="no-referrer">
 <span aria-hidden="true"></span><input aria-label="Percentage of original room visible" type="range" min="0" max="100" value="38" oninput="this.parentElement.style.setProperty('--split',this.value+'%')"></div>
 <figcaption>Drag to compare the original space and HEMA’s visualization. Images courtesy of <a href="https://www.hema-studio.com/">HEMA Studio</a>.</figcaption></figure></section>
-<section id="manhattan"><article><small>Stanford · CS238 / Reinforcement learning</small>
-<h2>Where should idle taxis go?</h2>
-<p>In RL4Manhattan, we simulated 18 taxis facing the same morning demand under different dispatch policies.</p>
-<p>Across five mornings held out of training, Q-learning earned <strong>14.6% more reward</strong> than staying put, after fuel and empty-mile costs.</p>
-<details><summary>Compare rewards across three policies</summary><a href="primary_fleet_reward.png"><img src="primary_fleet_reward.png" alt="Average reward per morning in dollars. Q-learning 1053.51, forecast model 1039.19, stay put 918.91."></a></details></article>
-<figure><video controls playsinline preload="none" poster="morning.jpg" aria-label="Manhattan taxi simulation, Q-learning on the left and no rebalancing on the right" src="manhattan_morning.mp4"></video>
-<figcaption><a href="manhattan_morning.mp4">RL4Manhattan · 24 seconds</a> &nbsp; Watch the idle taxis move toward future demand on the left. On the right, they wait for a request.</figcaption></figure></section>
 <section id="robotics"><article><small>Stanford · CS237A / Robot autonomy</small>
-<h2>From motion to exploration</h2>
-<p>Our team built a ROS 2 navigation system for a TurtleBot. We combined A* path planning, trajectory tracking and camera-based object detection on a physical robot.</p>
-<p>In the final lab, the challenge was to choose where to go next. The robot targeted the boundary between known and unexplored space while looking for a stop sign.</p>
+<h2>Exploring unfamiliar rooms</h2>
+<p>We built a ROS 2 system that lets a TurtleBot navigate rooms it has never entered. As it maps its surroundings, the robot chooses its next destination along the edge of unexplored space.</p>
+<p>Our A* planner routes the robot around obstacles to avoid collisions. A trajectory controller keeps it on course while a camera scans for a stop sign.</p>
 <details><summary>Inside the seven labs</summary><dl>
 <dt>Lab 1 · Python and Git</dt><dd>Set up our shared repository and compute pairwise distances with NumPy.</dd>
 <dt>Labs 2–3 · Motion and visualization</dt><dd>Publish velocity commands and visualize straight-line motion in RViz.</dd>
@@ -57,7 +58,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <dt>Lab 6 · Visual detection</dt><dd>Rotate to search and stop when the detector finds the target.</dd>
 <dt>Lab 7 · Frontier exploration</dt><dd>Choose a new goal where mapped free space meets unknown territory.</dd>
 </dl></details><p style="margin-top:16px"><a href="https://github.com/jackziti/AA274_Section">Team lab repository ↗</a></p></article>
-<figure><video controls playsinline preload="none" poster="robot.jpg" aria-label="TurtleBot turning through a doorway" src="robot.mp4"></video><figcaption><a href="robot.mp4">Lab footage · 13 seconds</a> &nbsp; Watch the TurtleBot line up with the doorway and cross from tile to carpet.</figcaption></figure></section>
+<figure><video controls playsinline preload="none" poster="robot.jpg" aria-label="TurtleBot turning through a doorway" src="robot.mp4"></video><figcaption><a href="robot.mp4">Autonomous exploration · 13 seconds</a> &nbsp; Watch the TurtleBot steer clear of the glass wall and navigate through the doorway into an unexplored room.</figcaption></figure></section>
 <section><article><small>Stanford · CS224W / Graph learning</small>
 <h2>Keeping the lights on</h2>
 <p>How much electricity demand goes unmet after an outage? We compared eight graph neural networks on three power grids, then tested them on a fourth.</p>
