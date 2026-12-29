@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agaton Pourshahidi · Selected projects</title>
+<meta name="description" content="Robotics and machine learning projects by Agaton Pourshahidi at Stanford and HEMA Studio.">
+<meta property="og:image" content="https://agatonpour.github.io/morning.jpg">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:90%;max-width:1100px;background:#f8f8f5;color:#142c34;font:17px/1.55 system-ui,sans-serif}
+a{color:#006958;text-underline-offset:4px}a:hover{color:#923e1c}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:5%;padding:44px 0;border-bottom:1px solid #cbd4d2}
+header,footer{padding:21px 0;font-size:15px}header b{letter-spacing:-.03em}
+h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(38px,5vw,64px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:23px}
+small{display:block;color:#076959;font: bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
+article{flex:1;min-width:0}figure{margin:0;width:54%}img,video,svg{display:block;width:100%;border-radius:14px}video{aspect-ratio:8/5;background:#162734}figcaption{font-size:14px;color:#496169;margin-top:10px}
+summary{cursor:pointer;color:#006958;font-weight:600}details img{margin-top:12px}
+dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
+@media(max-width:850px){section{display:block;padding:28px 0}figure{width:100%;margin-top:22px}header{flex-wrap:wrap}body{font-size:16px}}
+</style></head>
+<body>
+<header><b>Agaton Pourshahidi</b><a href="https://github.com/agatonpour">GitHub ↗</a></header>
+<main>
+<section><article><small>Stanford · CS238 / Reinforcement learning</small>
+<h1>Where should idle taxis go?</h1>
+<p>In RL4Manhattan, we simulated 18 taxis facing the same morning demand under different dispatch policies.</p>
+<p>Across five mornings held out of training, Q-learning earned <strong>14.6% more reward</strong> than staying put, after fuel and empty-mile costs.</p>
+<details><summary>Compare rewards across three policies</summary><a href="primary_fleet_reward.png"><img src="primary_fleet_reward.png" alt="Average reward per morning in dollars. Q-learning 1053.51, forecast model 1039.19, stay put 918.91."></a></details></article>
+<figure><video controls playsinline preload="none" poster="morning.jpg" aria-label="Manhattan taxi simulation, Q-learning on the left and no rebalancing on the right" src="manhattan_morning.mp4"></video>
+<figcaption><a href="manhattan_morning.mp4">RL4Manhattan · 24 seconds</a> &nbsp; Watch the idle taxis move toward future demand on the left. On the right, they wait for a request.</figcaption></figure></section>
+<section><article><small>Stanford · CS237A / Robot autonomy</small>
+<h2>From motion to exploration</h2>
+<p>Our team built a ROS 2 navigation system for a TurtleBot. The labs moved from commanding a velocity to letting the robot choose where to explore next.</p>
+<a href="https://github.com/jackziti/AA274_Section">Team lab repository ↗</a></article>
+<figure><dl>
+<dt>Labs 2–3 · Motion and visualization</dt><dd>Publish velocity commands and visualize straight-line motion in RViz.</dd>
+<dt>Lab 4 · Heading control</dt><dd>Turn toward a target angle using feedback from the robot’s pose.</dd>
+<dt>Lab 5 · Navigation</dt><dd>Plan a path and track a trajectory to a goal.</dd>
+<dt>Lab 6 · Visual detection</dt><dd>Rotate to search and stop when the detector finds the target.</dd>
+<dt>Lab 7 · Frontier exploration</dt><dd>Choose a new goal where mapped free space meets unknown territory.</dd>
+</dl></figure></section>
+<section><article><small>Stanford · CS224W / Graph learning</small>
+<h2>Keeping the lights on</h2>
+<p>How much electricity demand goes unmet after an outage? We compared eight graph neural networks on three power grids, then tested them on a fourth.</p>
+<p>On the unseen grid, even the best network lost to a baseline that always predicted zero unmet demand.</p>
+<a href="https://github.com/berkbtasdemir/keeping-the-lights-on/blob/main/results/all_results.md">Explore the results ↗</a></article>
+<figure><a href="within_grid_mse.png"><img src="within_grid_mse.png" alt="Changes in mean squared error relative to TransformerConv on IEEE24, IEEE39 and UK grids."></a><figcaption>Within each grid, dots to the right of zero indicate lower error than TransformerConv. Select the plot to enlarge.</figcaption></figure></section>
+<section><article><small>Industry / Computer vision</small><h2>HEMA Studio</h2>
+<p>At HEMA Studio, I work on the software and computer vision systems that help people visualize changes to a room from a photograph.</p><a href="https://www.hema-studio.com/studio">Explore HEMA Studio ↗</a></article>
+<figure><a href="https://www.hema-studio.com/studio"><img loading="lazy" referrerpolicy="no-referrer" src="https://www.hema-studio.com/references/services-slatto.webp" alt="A restaurant interior with warm lighting and wood finishes"></a><figcaption>Interior visualization by HEMA Studio.</figcaption></figure></section>
+<section><article><small>Stanford · CS238 / Decision making</small><h3>Bayesian network structure learning</h3><p>I built a Python tool that learns and visualizes dependencies between variables from observations.</p></article>
+<article><h3>Offline reinforcement learning</h3><p>I used recorded actions and outcomes to learn policies for three environments with different state spaces.</p></article></section>
+</main><footer>Agaton Pourshahidi <a href="https://github.com/agatonpour">More on GitHub ↗</a></footer>
+</body></html>
