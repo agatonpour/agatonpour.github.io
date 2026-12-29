@@ -25,6 +25,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 .compare span{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:white;pointer-events:none}
 .compare span:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;border-radius:100%;width:44px;text-align:center;line-height:44px;font-size:24px}
 #robotics video{aspect-ratio:1}#robotics figure{width:min(100%,460px)}details dl{margin-top:16px}
+#hema{flex-wrap:wrap}#hema-editor{width:100%;margin-top:32px}
 </style></head>
 <body>
 <header><b>Agaton Pourshahidi</b><a href="https://github.com/agatonpour">GitHub ↗</a></header>
@@ -47,7 +48,11 @@ dl{margin:0}dt{font-weight:650}dd{margin:0 0 12px;color:#41585c}footer{border:0}
 <img src="https://www.hema-studio.com/references/services-slatto.webp" alt="A furnished restaurant with wood paneling and warm pendant lights" referrerpolicy="no-referrer">
 <img src="https://www.hema-studio.com/references/services-slatto-before.webp" alt="The same space before furnishing, with exposed concrete columns" referrerpolicy="no-referrer">
 <span aria-hidden="true"></span><input aria-label="Percentage of original room visible" type="range" min="0" max="100" value="38" oninput="this.parentElement.style.setProperty('--split',this.value+'%')"></div>
-<figcaption>Drag to compare the original space and HEMA’s visualization. Images courtesy of <a href="https://www.hema-studio.com/">HEMA Studio</a>.</figcaption></figure></section>
+<figcaption>Drag to compare the original space and HEMA’s visualization. Images courtesy of <a href="https://www.hema-studio.com/">HEMA Studio</a>.</figcaption></figure>
+<figure id="hema-editor">
+<video controls playsinline preload="none" poster="hema-editor.jpg" aria-label="Placing and adjusting 3D furniture in HEMA Studio" src="hema-editor.mp4"></video>
+<figcaption><a href="hema-editor.mp4">3D furniture in HEMA Studio</a> · Watch me place a furniture group in an empty room, adjust the layout and render the result. The rendering wait is sped up 16×.</figcaption>
+</figure></section>
 <section id="robotics"><article><small>Stanford · CS237A / Robot autonomy</small>
 <h2>Autonomous robotics</h2>
 <p>I helped build a ROS 2 system that lets a TurtleBot navigate rooms it has never entered. As it maps its surroundings, the robot chooses its next destination along the edge of unexplored space.</p>
